@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Econ. William Ramos.Mgs">
+
+<title>MODELOS Y TÉCNICAS AVANZADAS PARA LA MEDICIÓN DE RIESGOS FINANCIEROS - CASOS PRÁCTICOS</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="RIESGO_FINANCIERO_files/libs/clipboard/clipboard.min.js"></script>
+<script src="RIESGO_FINANCIERO_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="RIESGO_FINANCIERO_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="RIESGO_FINANCIERO_files/libs/quarto-html/popper.min.js"></script>
+<script src="RIESGO_FINANCIERO_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="RIESGO_FINANCIERO_files/libs/quarto-html/anchor.min.js"></script>
+<link href="RIESGO_FINANCIERO_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="RIESGO_FINANCIERO_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="RIESGO_FINANCIERO_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="RIESGO_FINANCIERO_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="RIESGO_FINANCIERO_files/libs/bootstrap/bootstrap-bb462d781dde1847d9e3ccf7736099dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#introducción-a-los-riesgos-financieros" id="toc-introducción-a-los-riesgos-financieros" class="nav-link active" data-scroll-target="#introducción-a-los-riesgos-financieros">1. Introducción a los Riesgos Financieros</a>
+  <ul class="collapse">
+  <li><a href="#riesgo" id="toc-riesgo" class="nav-link" data-scroll-target="#riesgo">1.1. Riesgo</a></li>
+  <li><a href="#rendimiento-y-riesgo" id="toc-rendimiento-y-riesgo" class="nav-link" data-scroll-target="#rendimiento-y-riesgo">1.2. Rendimiento y riesgo</a></li>
+  <li><a href="#tipología-de-riesgos-financieros" id="toc-tipología-de-riesgos-financieros" class="nav-link" data-scroll-target="#tipología-de-riesgos-financieros">1.3. Tipología de Riesgos Financieros</a></li>
+  <li><a href="#podemos-cuantificar-el-riesgo" id="toc-podemos-cuantificar-el-riesgo" class="nav-link" data-scroll-target="#podemos-cuantificar-el-riesgo">1.4. Podemos Cuantificar el Riesgo</a></li>
+  <li><a href="#riesgo-como-una-probabilidad" id="toc-riesgo-como-una-probabilidad" class="nav-link" data-scroll-target="#riesgo-como-una-probabilidad">1.5. Riesgo como una probabilidad</a></li>
+  <li><a href="#riesgo-sistemático-vs-riesgo-no-sistemático" id="toc-riesgo-sistemático-vs-riesgo-no-sistemático" class="nav-link" data-scroll-target="#riesgo-sistemático-vs-riesgo-no-sistemático">1.6. Riesgo sistemático vs Riesgo no sistemático</a>
+  <ul class="collapse">
+  <li><a href="#riesgo-sistemático" id="toc-riesgo-sistemático" class="nav-link" data-scroll-target="#riesgo-sistemático">Riesgo sistemático</a></li>
+  <li><a href="#riesgo-no-sistemático" id="toc-riesgo-no-sistemático" class="nav-link" data-scroll-target="#riesgo-no-sistemático">Riesgo no sistemático</a></li>
+  </ul></li>
+  <li><a href="#marcos-regulatorios-basilea-iii-y-irfs-9" id="toc-marcos-regulatorios-basilea-iii-y-irfs-9" class="nav-link" data-scroll-target="#marcos-regulatorios-basilea-iii-y-irfs-9">1.7. Marcos Regulatorios: Basilea III y IRFS 9</a>
+  <ul class="collapse">
+  <li><a href="#basilea-iii-comité-de-basilea-bcbs-20112023" id="toc-basilea-iii-comité-de-basilea-bcbs-20112023" class="nav-link" data-scroll-target="#basilea-iii-comité-de-basilea-bcbs-20112023"><strong>Basilea III (Comité de Basilea, BCBS 2011/2023)</strong></a></li>
+  <li><a href="#ifrs-9-financial-instruments-iasb-2014" id="toc-ifrs-9-financial-instruments-iasb-2014" class="nav-link" data-scroll-target="#ifrs-9-financial-instruments-iasb-2014"><strong>IFRS 9 – Financial Instruments (IASB 2014)</strong></a></li>
+  <li><a href="#relación-e-integración-entre-basilea-iii-e-ifrs-9" id="toc-relación-e-integración-entre-basilea-iii-e-ifrs-9" class="nav-link" data-scroll-target="#relación-e-integración-entre-basilea-iii-e-ifrs-9"><strong>Relación e integración entre Basilea III e IFRS 9</strong></a></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones"><strong>Conclusiones</strong></a></li>
+  </ul></li>
+  <li><a href="#función-de-gestión-de-riesgos-en-instituciones" id="toc-función-de-gestión-de-riesgos-en-instituciones" class="nav-link" data-scroll-target="#función-de-gestión-de-riesgos-en-instituciones">1.8. Función de Gestión de Riesgos en Instituciones</a></li>
+  <li><a href="#principales-métricas-de-medición-de-riesgos" id="toc-principales-métricas-de-medición-de-riesgos" class="nav-link" data-scroll-target="#principales-métricas-de-medición-de-riesgos">1.9. Principales Métricas de Medición de Riesgos</a></li>
+  </ul></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><strong>Referencias</strong></a></li>
+  <li><a href="#modelos-de-riesgo-de-mercado" id="toc-modelos-de-riesgo-de-mercado" class="nav-link" data-scroll-target="#modelos-de-riesgo-de-mercado">2. Modelos de Riesgo de Mercado</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Otros formatos</h2><ul><li><a href="RIESGO_FINANCIERO.docx"><i class="bi bi-file-word"></i>MS Word</a></li><li><a href="RIESGO_FINANCIERO.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">MODELOS Y TÉCNICAS AVANZADAS PARA LA MEDICIÓN DE RIESGOS FINANCIEROS - CASOS PRÁCTICOS</h1>
+<p class="subtitle lead">CISE-OKONOMETRIC</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>Econ. William Ramos.Mgs </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">5 de noviembre de 2025</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción-a-los-riesgos-financieros" class="level1">
+<h1>1. Introducción a los Riesgos Financieros</h1>
+<section id="riesgo" class="level2">
+<h2 class="anchored" data-anchor-id="riesgo">1.1. Riesgo</h2>
+<p>Un riesgo es la posibilidad de que ocurra un evento o situación que tenga consecuencias negativas o inciertas sobre un objetivo, una persona, una organización o un sistema.</p>
+<p>Un riesgo combina dos elementos fundamentales:</p>
+<ul>
+<li><p><strong>Probabilidad:</strong> la posibilidad de que un evento ocurra.</p></li>
+<li><p><strong>Impacto:</strong> la magnitud de las consecuencias si el evento suceda</p>
+<p><strong>Riesgo =</strong> Probabilidad × Impacto.</p></li>
+</ul>
+</section>
+<section id="rendimiento-y-riesgo" class="level2">
+<h2 class="anchored" data-anchor-id="rendimiento-y-riesgo">1.2. Rendimiento y riesgo</h2>
+<p>Es la ganancia o pérdida obtenida de una inversión durante un periodo determinado, expresada generalmente como un porcentaje del valor inicial invertido.</p>
+<p>Considerando la compra de un activo financiero (acción o bono), la rentabilidad procede de dos fuentes</p>
+<ul>
+<li><p>Dividendo o pago de intereses</p></li>
+<li><p>Pérdida o ganancia de capital</p></li>
+</ul>
+<p>Ejemplo:</p>
+<p>Si compramos 20 acciones de BMI en enero de 2020 a $60,00 por acción:</p>
+<ul>
+<li>20 x $60,00 =$1.200,00.</li>
+</ul>
+<p>En diciembre las acciones de BMI suben de precio a $100,00 por acción:</p>
+<ul>
+<li><p>Rendimiento: $2.000,00 -$1.200,00 =<strong>$800,00.</strong></p></li>
+<li><p>BMI pago un dividendo de $3,50 por acción.</p></li>
+<li><p>$3,50 x 20 = <strong>$70,00</strong></p></li>
+<li><p>Rendimiento Total de <strong>$870,00</strong></p></li>
+</ul>
+</section>
+<section id="tipología-de-riesgos-financieros" class="level2">
+<h2 class="anchored" data-anchor-id="tipología-de-riesgos-financieros">1.3. Tipología de Riesgos Financieros</h2>
+<p>La gestión de riesgos financieros constituye un pilar esencial en la estabilidad de las instituciones y del sistema financiero. Según Hull (2018, pp.&nbsp;3–10), los riesgos financieros pueden agruparse en seis categorías principales:</p>
+<ul>
+<li><p><strong>Riesgo de mercado:</strong> surge de fluctuaciones en variables macroeconómicas o de precios, tales como tasas de interés, tipos de cambio, precios de acciones o commodities.</p>
+<p><strong><em>Ejemplo:</em></strong> el aumento abrupto de tasas en 2022 afectó simultáneamente bonos y renta variable a escala global.</p></li>
+<li><p><strong>Riesgo de crédito:</strong> es la posibilidad de que una contraparte incumpla sus obligaciones contractuales. Incluye tanto riesgo de default directo como riesgo de migración crediticia (downgrade).</p>
+<p><strong><em>Ejemplo:</em></strong> quiebra o impago de un emisor de bonos corporativos.</p></li>
+<li><p><strong>Riesgo de liquidez:</strong> ocurre cuando una institución no puede convertir activos en efectivo o financiar sus obligaciones sin pérdidas significativas.</p>
+<p><strong><em>Ejemplo:</em></strong> el colapso del <strong>Silicon Valley Bank</strong> (2023) por ventas forzadas de bonos a pérdida.</p></li>
+<li><p><strong>Riesgo operacional:</strong> deriva de fallas humanas, tecnológicas o de procesos internos. BCBS (2011, Principle 1) lo define como “la posibilidad de pérdida resultante de procesos, personas, sistemas inadecuados o de eventos externos”.</p></li>
+<li><p><strong>Riesgo legal y reputacional:</strong> involucra consecuencias derivadas de litigios, sanciones regulatorias o pérdida de confianza del público.</p></li>
+<li><p><strong>Riesgo estratégico:</strong> asociado a decisiones de negocio equivocadas o fallas en la adaptación al entorno competitivo.</p></li>
+</ul>
+<p>En conjunto, estos riesgos forman el mapa de exposición que las instituciones deben medir y gestionar mediante políticas, límites y métricas adecuadas.</p>
+</section>
+<section id="podemos-cuantificar-el-riesgo" class="level2">
+<h2 class="anchored" data-anchor-id="podemos-cuantificar-el-riesgo">1.4. Podemos Cuantificar el Riesgo</h2>
+<p>Una medida conveniente que se utiliza con frecuencia es la desviación estándar del rendimiento durante un año.</p>
+<p><span class="math display">\[
+E(R^2) - [E(R)]^2
+\]</span></p>
+<p>donde <span class="math inline">\(R\)</span> es el rendimiento anual.</p>
+<p>El símbolo <span class="math inline">\(E\)</span> denota el valor esperado, por lo que <span class="math inline">\(E(R)\)</span> es el rendimiento esperado anual.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Datos del ejercicio</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>prob <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.25</span>, <span class="fl">0.40</span>, <span class="fl">0.25</span>, <span class="fl">0.05</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ret <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.50</span>, <span class="fl">0.30</span>, <span class="fl">0.10</span>, <span class="sc">-</span><span class="fl">0.10</span>, <span class="sc">-</span><span class="fl">0.30</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Cálculo del rendimiento esperado (valor esperado)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>expected_return <span class="ot">&lt;-</span> <span class="fu">sum</span>(prob <span class="sc">*</span> ret)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(expected_return)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1</code></pre>
+</div>
+</div>
+<p><span class="math display">\[
+E(R) = 0.10
+\]</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cálculo de la varianza y desviación estándar</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>variance <span class="ot">&lt;-</span> <span class="fu">sum</span>(prob <span class="sc">*</span> (ret <span class="sc">-</span> expected_return)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>std_dev <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(variance)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>variance</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.036</code></pre>
+</div>
+<details class="code-fold">
+<summary>Código</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>std_dev</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1897367</code></pre>
+</div>
+</div>
+<p>Para calcular <span class="math inline">\(E(R^2)\)</span>, se deben ponderar los rendimientos al cuadrado alternativos según sus probabilidades:</p>
+<p><span class="math display">\[
+E(R^2) = 0.05 \times 0.50^2 + 0.25 \times 0.30^2 + 0.40 \times 0.10^2 + 0.25 \times (-0.10)^2 + 0.05 \times (-0.30)^2 = 0.046
+\]</span></p>
+<p>Por lo tanto, la <strong>desviación estándar del rendimiento anual</strong> es:</p>
+<p><span class="math display">\[
+\sqrt{0.046 - 0.10^2} = 0.1897 \quad \text{o} \quad 18.97\%
+\]</span></p>
+<p>El 18,97 % que aparece en el ejemplo representa la desviación estándar del rendimiento anual de la inversión.</p>
+<p>La desviación estándar <span class="math inline">\(σ\)</span> mide la variabilidad o el riesgo de los rendimientos.<br>
+Indica qué tanto se espera que los retornos reales se desvíen, en promedio, del rendimiento esperado <span class="math inline">\(E(R)\)</span>.</p>
+<p>En este caso:</p>
+<p><span class="math inline">\(\sigma\)</span> = 18.97 y <span class="math inline">\(E(R)\)</span> = 10%</p>
+</section>
+<section id="riesgo-como-una-probabilidad" class="level2">
+<h2 class="anchored" data-anchor-id="riesgo-como-una-probabilidad">1.5. Riesgo como una probabilidad</h2>
+<p>Existen dos tipos de eventos que pueden ocurrir cuando se propone alcanzar un objetivo preestablecido</p>
+<ul>
+<li><p>Éxitos (S) son los eventos que permiten alcanzar los objetivos</p></li>
+<li><p>Fracasos (F) son los eventos que no permiten alcanzar los objetivos</p>
+<p><strong>RIESGO = P (F)</strong></p></li>
+<li><p>RIESGO = 1- P (S)</p></li>
+</ul>
+<pre><code>Dado que:
+
+**P (F)+ P (S)=1**</code></pre>
+</section>
+<section id="riesgo-sistemático-vs-riesgo-no-sistemático" class="level2">
+<h2 class="anchored" data-anchor-id="riesgo-sistemático-vs-riesgo-no-sistemático">1.6. Riesgo sistemático vs Riesgo no sistemático</h2>
+<p>Una de las distinciones más importantes en teoría financiera moderna es la separación entre riesgo sistemático (también denominado <em>riesgo de mercado</em>) y riesgo no sistemático (también conocido como <em>riesgo específico o idiosincrático</em>). Esta distinción es esencial para comprender cómo los inversionistas pueden reducir parte de la incertidumbre mediante diversificación, y qué porción del riesgo permanece inevitablemente expuesta a los movimientos del mercado.</p>
+<section id="riesgo-sistemático" class="level3">
+<h3 class="anchored" data-anchor-id="riesgo-sistemático">Riesgo sistemático</h3>
+<p>Según Hull (2018, p.&nbsp;8), el riesgo sistemático está asociado a factores macroeconómicos o globales que afectan simultáneamente el valor de la mayoría de los activos financieros. Ejemplos incluyen cambios en las tasas de interés, inflación, política monetaria, crecimiento del PIB, o crisis geopolíticas. Este tipo de riesgo es no diversificable, porque todos los activos están correlacionados con estos factores en algún grado.</p>
+<blockquote class="blockquote">
+<p>“Systematic risk arises from market-wide factors that cannot be avoided through diversification.” — <em>Hull (2018, p.&nbsp;8)</em></p>
+</blockquote>
+</section>
+<section id="riesgo-no-sistemático" class="level3">
+<h3 class="anchored" data-anchor-id="riesgo-no-sistemático">Riesgo no sistemático</h3>
+<p>En contraste, el riesgo no sistemático o idiosincrático es específico de una empresa, sector o activo individual. Puede deberse a factores internos como errores de gestión, innovaciones tecnológicas, huelgas, fallos regulatorios o eventos reputacionales. Este riesgo puede reducirse aunque nunca eliminarse por completo mediante la diversificación del portafolio, es decir, combinando activos cuyos rendimientos no se muevan al unísono.</p>
+<p>De acuerdo con Sharpe (1964), en su formulación del <strong>Capital Asset Pricing Model (CAPM)</strong>, el rendimiento esperado de un activo depende solo de su exposición al riesgo sistemático, medido a través del coeficiente <span class="math inline">\(\beta\)</span> (beta):</p>
+<p><span class="math display">\[
+E(R_i) = R_f + \beta_i [E(R_m) - R_f]
+\]</span></p>
+<p>Donde:</p>
+<ul>
+<li><span class="math inline">\(E(R_i)\)</span>: rendimiento esperado del activo <em>i</em><br>
+</li>
+<li><span class="math inline">\(R_f\)</span>: tasa libre de riesgo<br>
+</li>
+<li><span class="math inline">\(E(R_m) - R_f\)</span>: prima de riesgo del mercado<br>
+</li>
+<li><span class="math inline">\(\beta_i\)</span>: sensibilidad del activo ante los movimientos del mercado</li>
+</ul>
+<p>El parámetro <span class="math inline">\(\beta\)</span> refleja precisamente el componente sistemático del riesgo, ya que mide la covarianza del rendimiento del activo con el rendimiento del mercado:</p>
+<p><span class="math display">\[
+\beta_i = \frac{\operatorname{Cov}(R_i, R_m)}{\operatorname{Var}(R_m)}
+\]</span></p>
+<p>De esta manera, el modelo CAPM asume que los inversionistas son compensados únicamente por asumir riesgo sistemático, ya que el riesgo idiosincrático puede eliminarse mediante diversificación.</p>
+<p><strong>Un paréntesis para la clase?…</strong></p>
+<p><strong>Es lo mismo un Riesgo Sistémico que un Riesgo Sistemático?</strong></p>
+</section>
+</section>
+<section id="marcos-regulatorios-basilea-iii-y-irfs-9" class="level2">
+<h2 class="anchored" data-anchor-id="marcos-regulatorios-basilea-iii-y-irfs-9">1.7. Marcos Regulatorios: Basilea III y IRFS 9</h2>
+<p>La regulación financiera moderna tiene como objetivo fundamental preservar la estabilidad del sistema financiero global y fortalecer la resiliencia de las instituciones financieras ante crisis de mercado, de crédito y de liquidez.<br>
+</p>
+<p>Desde la crisis financiera de 2007-2008, los organismos internacionales adoptaron una visión más integral del riesgo, orientada no solo a la solvencia individual de los bancos, sino también a la solidez sistémica.</p>
+<p>En este contexto, dos marcos normativos resultan esenciales y complementarios:</p>
+<ol type="1">
+<li><p><strong>Basilea III,</strong> emitido por el Comité de Basilea sobre Supervisión Bancaria (BCBS), centrado en requerimientos prudenciales y gestión de capital.</p></li>
+<li><p><strong>IFRS 9 – Financial Instruments</strong>, emitida por el International Accounting Standards Board (IASB), enfocada en contabilizar y reconocer las pérdidas esperadas por riesgo de crédito.</p></li>
+</ol>
+<p>Ambos marcos buscan reducir el comportamiento procíclico, mejorar la transparencia, y asegurar que los bancos mantengan capacidad de absorción de pérdidas tanto desde el punto de vista económico-regulatorio como contable-financiero.</p>
+<section id="basilea-iii-comité-de-basilea-bcbs-20112023" class="level3">
+<h3 class="anchored" data-anchor-id="basilea-iii-comité-de-basilea-bcbs-20112023"><strong>Basilea III (Comité de Basilea, BCBS 2011/2023)</strong></h3>
+<p>El Comité de Basilea sobre Supervisión Bancaria, creado en 1974 y auspiciado por el Banco de Pagos Internacionales (BIS), desarrolla estándares internacionales mínimos para la regulación bancaria.<br>
+Tras las crisis de 2007-2008, Basilea III reemplazó y amplió Basilea II, fortaleciendo las exigencias de capital y liquidez con el fin de:</p>
+<ul>
+<li><p><strong>Aumentar la calidad del capital regulatorio</strong>,</p></li>
+<li><p><strong>Limitar el apalancamiento excesivo</strong>,</p></li>
+<li><p><strong>Mejorar la gestión de liquidez a corto y largo plazo</strong>,</p></li>
+<li><p><strong>Incorporar la supervisión macroprudencial</strong></p>
+<p>Para mitigar el riesgo sistémico.</p></li>
+</ul>
+<p><strong>Fuente:</strong> BCBS, 2011, <em>Basel III: A global regulatory framework for more resilient banks and banking systems</em>.</p>
+<p>stión de riesgos independiente y una cultura de riesgo corporativa sólida (BCBS 195, Principle 2).</p>
+<section id="pilares-fundamentales-de-basilea" class="level4">
+<h4 class="anchored" data-anchor-id="pilares-fundamentales-de-basilea">Pilares Fundamentales de Basilea</h4>
+<section id="requerimientos-mínimos-de-capital" class="level5">
+<h5 class="anchored" data-anchor-id="requerimientos-mínimos-de-capital">1. Requerimientos mínimos de capital</h5>
+<p>Basilea III exige a las entidades mantener niveles adecuados de capital que reflejen los riesgos asumidos en sus activos ponderados por riesgo (<em>Risk-Weighted Assets, RWA</em>).</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Tipo de capital</th>
+<th>Descripción</th>
+<th>Mínimo regulatorio</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>CET1 (Common Equity Tier 1)</strong></td>
+<td>Acciones ordinarias y utilidades retenidas, netas de deducciones</td>
+<td><strong>≥ 4.5 %</strong> de RWA</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Tier 1 total</strong></td>
+<td>CET1 + capital adicional (instrumentos híbridos)</td>
+<td><strong>≥ 6 %</strong> de RWA</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Capital total (Tier 1 + Tier 2)</strong></td>
+<td>Incluye deuda subordinada y provisiones generales</td>
+<td><strong>≥ 8 %</strong> de RWA</td>
+</tr>
+</tbody>
+</table>
+<p>Además, se añaden <strong>“buffers”</strong> o colchones de capital:</p>
+<ol type="1">
+<li><p><strong>Buffer de conservación:</strong> +2.5 % CET1.</p></li>
+<li><p><strong>Buffer contracíclico:</strong> 0–2.5 %, ajustable según ciclo económico.</p></li>
+<li><p><strong>Buffers adicionales</strong> para bancos de importancia sistémica (G-SIBs).</p>
+<p>Estos mecanismos buscan asegurar que los bancos acumulen capital en épocas de bonanza para absorber pérdidas en periodos de estrés.</p></li>
+</ol>
+</section>
+<section id="ratios-de-liquidez" class="level5">
+<h5 class="anchored" data-anchor-id="ratios-de-liquidez">2. Ratios de Liquidez</h5>
+<p>Las crisis recientes evidenciaron que la solvencia no es suficiente sin liquidez adecuada. Por ello, Basilea III introdujo dos ratios obligatorios:</p>
+<p><strong>El Liquidity Coverage Ratio (LCR):</strong></p>
+<p><span class="math display">\[
+LCR = \frac{\text{Activos líquidos de alta calidad (HQLA)}}{\text{Salidas netas de efectivo a 30 días}} \geq 100\%
+\]</span></p>
+<p>Este ratio garantiza que la institución pueda resistir una crisis de liquidez de 30 días, asegurando que posea suficientes activos líquidos de alta calidad para cubrir sus salidas netas de efectivo durante dicho período.</p>
+<p><strong>El Net Stable Funding Ratio (NSFR):</strong></p>
+<p><span class="math display">\[
+NSFR = \frac{\text{Financiamiento estable disponible}}{\text{Financiamiento estable requerido}} \geq 100\%
+\]</span></p>
+<p>Este indicador busca reducir la dependencia de financiamiento volátil y promover estructuras de fondeo sostenibles a más largo plazo.</p>
+<p><strong>Fuente:</strong> BCBS (2014), <em>Basel III: The liquidity coverage ratio and liquidity risk monitoring tools</em>.</p>
+</section>
+<section id="gestión-de-riesgo-operacional" class="level5">
+<h5 class="anchored" data-anchor-id="gestión-de-riesgo-operacional">3. Gestión de Riesgo Operacional</h5>
+<p>Basilea III sustituyó el modelo simplificado de Basilea II por enfoques más sensibles al riesgo, conocidos como:</p>
+<ul>
+<li><p><strong>BIA – Basic Indicator Approach:</strong> capital = 15 % de los ingresos brutos promedio.</p></li>
+<li><p><strong>SMA – Standardized Measurement Approach:</strong> combina ingresos con indicadores de pérdida histórica.</p></li>
+</ul>
+<p>Estos modelos buscan reflejar de forma más realista la exposición a pérdidas derivadas de fallas humanas, tecnológicas o de procesos.</p>
+</section>
+<section id="gobernanza-y-cultura-de-riesgo" class="level5">
+<h5 class="anchored" data-anchor-id="gobernanza-y-cultura-de-riesgo">4. Gobernanza y Cultura de Riesgo</h5>
+<p>El documento <strong>BCBS 195 (2011)</strong> enfatiza que la gestión de riesgos debe ser <strong>independiente, transversal y apoyada por la alta dirección</strong>.</p>
+<ul>
+<li><p><strong>Principle 1:</strong> el consejo debe definir el apetito de riesgo y supervisar la política institucional.</p></li>
+<li><p><strong>Principle 2:</strong> la función de riesgo debe ser autónoma respecto de las unidades comerciales.</p></li>
+<li><p><strong>Principle 3:</strong> deben implementarse políticas integrales para identificación, evaluación, monitoreo y control del riesgo operacional.</p></li>
+</ul>
+<p>Basilea III, por tanto, integra la gestión de riesgos en la estructura de gobierno corporativo, buscando una “cultura de riesgo” que permee toda la organización.<br>
+<strong>Fuente:</strong> BCBS 195, Principles 1–4.</p>
+</section>
+<section id="enfoque-macroprudencial-y-estabilidad-sistémica" class="level5">
+<h5 class="anchored" data-anchor-id="enfoque-macroprudencial-y-estabilidad-sistémica"><strong>Enfoque macroprudencial y estabilidad sistémica</strong></h5>
+<p>Basilea III introdujo medidas macroprudenciales para prevenir acumulación de riesgos en el sistema:</p>
+<ul>
+<li><p><strong>Colchones contracíclicos de capital</strong>,</p></li>
+<li><p><strong>Recargos para instituciones sistémicas (G-SIBs y D-SIBs)</strong>,</p></li>
+<li><p><strong>Indicadores de apalancamiento y exposición global.</strong></p></li>
+</ul>
+<p>De esta manera, el marco regula no solo la salud individual de los bancos, sino la resiliencia del sistema financiero en su conjunto.</p>
+</section>
+</section>
+</section>
+<section id="ifrs-9-financial-instruments-iasb-2014" class="level3">
+<h3 class="anchored" data-anchor-id="ifrs-9-financial-instruments-iasb-2014"><strong>IFRS 9 – Financial Instruments (IASB 2014)</strong></h3>
+<p>El estándar IFRS 9 reemplazó a IAS 39 en 2014 tras críticas durante la crisis de 2008: las normas contables permitían registrar provisiones solo cuando la pérdida ya se había incurrido, lo que generaba retraso en el reconocimiento y acentuaba la prociclicidad.<br>
+</p>
+<p>Para corregirlo, IFRS 9 introdujo un modelo de pérdida crediticia esperada (Expected Credit Loss, ECL), que obliga a las entidades a anticipar las pérdidas potenciales y constituir provisiones desde el momento inicial del reconocimiento del activo financiero.<br>
+</p>
+<p><strong>Fuente:</strong> IFRS 9 § 5.5.1–5.5.17.</p>
+<p><strong>Modelo de Pérdida Esperada (ECL)</strong></p>
+<p>La <strong>pérdida esperada</strong> se define como:</p>
+<p><span class="math display">\[
+ECL = PD \times LGD \times EAD
+\]</span></p>
+<p>donde:</p>
+<ul>
+<li><strong>PD (Probability of Default)</strong>: probabilidad de que ocurra un incumplimiento en un horizonte temporal.<br>
+</li>
+<li><strong>LGD (Loss Given Default)</strong>: proporción de pérdida económica una vez ocurrido el default.<br>
+</li>
+<li><strong>EAD (Exposure at Default)</strong>: monto expuesto al momento del incumplimiento.</li>
+</ul>
+<p><strong>Interpretación</strong></p>
+<p>El <strong>ECL (Expected Credit Loss)</strong> representa la <strong>pérdida promedio esperada</strong> en una cartera crediticia, considerando tanto la probabilidad de incumplimiento como la magnitud y exposición de la pérdida.</p>
+<p>Matemáticamente, el modelo se fundamenta en la esperanza matemática:</p>
+<p><span class="math display">\[
+E[\text{Pérdida}] = \sum_{i=1}^{n} P_i \times L_i
+\]</span></p>
+<p>donde <span class="math inline">\(P_i\)</span> es la probabilidad de incumplimiento del deudor <em>i</em> y <span class="math inline">\(L_i\)</span> es la pérdida asociada al mismo.</p>
+<p>El estándar distingue tres etapas de deterioro:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Etapa</th>
+<th>Criterio de deterioro</th>
+<th>Medición de ECL</th>
+<th>Reconocimiento de interés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Activo sin deterioro significativo</td>
+<td>Pérdida esperada a 12 meses</td>
+<td>Sobre importe bruto</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Aumento significativo del riesgo de crédito</td>
+<td>Pérdida esperada durante toda la vida</td>
+<td>Sobre importe bruto</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Activo en incumplimiento</td>
+<td>Pérdida esperada durante toda la vida</td>
+<td>Sobre importe neto (excluye ECL)</td>
+</tr>
+</tbody>
+</table>
+<p>Este modelo promueve una visión prospectiva y más prudente del riesgo de crédito, alineando la contabilidad con la realidad económica del portafolio.</p>
+<section id="relación-con-la-gestión-del-riesgo-crediticio" class="level4">
+<h4 class="anchored" data-anchor-id="relación-con-la-gestión-del-riesgo-crediticio"><strong>Relación con la gestión del riesgo crediticio</strong></h4>
+<p>El cálculo del ECL requiere integrar modelos estadísticos y cuantitativos utilizados también en la gestión interna de riesgo, como:</p>
+<ul>
+<li><p>Modelos de probabilidad de incumplimiento (PD) basados en scoring o ratings internos,</p></li>
+<li><p>Estimaciones de LGD y EAD coherentes con los parámetros regulatorios de Basilea III,</p></li>
+<li><p>Escenarios macroeconómicos que afecten las tasas de incumplimiento futuras.</p></li>
+</ul>
+<p>Por tanto, IFRS 9 fomenta la convergencia entre riesgo contable y riesgo regulatorio. Las áreas de Contabilidad y Riesgo deben trabajar coordinadamente para garantizar consistencia entre provisiones y capital regulatorio.</p>
+<p><strong>Efectos en la rentabilidad y estabilidad financiera</strong></p>
+<ol type="1">
+<li><p>Mayor transparencia y anticipación: IFRS 9 evita el reconocimiento tardío de pérdidas, reduciendo sorpresas contables.</p></li>
+<li><p>Prociclicidad atenuada: al anticipar pérdidas en expansión crediticia, modera los ciclos de crédito.</p></li>
+<li><p>Impacto en resultados: las provisiones se incrementan, afectando las utilidades contables y el ROE, pero fortaleciendo la resiliencia del sistema.</p></li>
+<li><p>Interacción con Basilea III: las provisiones por pérdida esperada pueden deducirse del capital regulatorio o considerarse dentro del Tier 2, según su naturaleza.</p></li>
+</ol>
+<p><strong>Fuente:</strong> Hull 2018, cap. 12; IMF 2023, <em>Global Financial Stability Report.</em></p>
+</section>
+</section>
+<section id="relación-e-integración-entre-basilea-iii-e-ifrs-9" class="level3">
+<h3 class="anchored" data-anchor-id="relación-e-integración-entre-basilea-iii-e-ifrs-9"><strong>Relación e integración entre Basilea III e IFRS 9</strong></h3>
+<p>Aunque ambos marcos tienen propósitos distintos —<strong>prudencial/regulatorio</strong> (Basilea) y <strong>contable/financiero</strong> (IFRS 9)—, convergen en un principio común:</p>
+<blockquote class="blockquote">
+<p><strong>Alinear la medición del riesgo con la capacidad efectiva de absorción de pérdidas.</strong></p>
+</blockquote>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensión</th>
+<th>Basilea III</th>
+<th>IFRS 9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Objetivo principal</strong></td>
+<td>Estabilidad y suficiencia de capital</td>
+<td>Transparencia y reconocimiento contable de pérdidas</td>
+</tr>
+<tr class="even">
+<td><strong>Foco temporal</strong></td>
+<td>Solvencia futura (ex-ante)</td>
+<td>Deterioro contable (ex-ante y continuo)</td>
+</tr>
+<tr class="odd">
+<td><strong>Tipo de riesgo</strong></td>
+<td>Crédito, mercado, liquidez, operacional</td>
+<td>Crédito</td>
+</tr>
+<tr class="even">
+<td><strong>Herramienta clave</strong></td>
+<td>Capital regulatorio (CET1, LCR, NSFR)</td>
+<td>Provisiones por pérdida esperada (ECL)</td>
+</tr>
+<tr class="odd">
+<td><strong>Responsable</strong></td>
+<td>Supervisor bancario (BCBS, BIS)</td>
+<td>Auditoría y organismos contables (IASB)</td>
+</tr>
+<tr class="even">
+<td><strong>Sinergia práctica</strong></td>
+<td>Cálculo conjunto de PD-LGD-EAD para RWA y ECL</td>
+<td>Alineación de modelos internos y contables</td>
+</tr>
+</tbody>
+</table>
+<p>El cumplimiento conjunto de ambos marcos asegura que las instituciones mantengan solvencia, liquidez y transparencia, contribuyendo a la estabilidad financiera sistémica.</p>
+</section>
+<section id="conclusiones" class="level3">
+<h3 class="anchored" data-anchor-id="conclusiones"><strong>Conclusiones</strong></h3>
+<ul>
+<li><p>Basilea III impone requerimientos prudenciales para garantizar que los bancos posean capital y liquidez suficientes para absorber pérdidas derivadas de riesgos de mercado, crédito y operaciones.</p></li>
+<li><p>IFRS 9 refuerza el aspecto contable mediante la incorporación de la pérdida esperada, promoviendo anticipación y coherencia entre medición financiera y riesgo real.</p></li>
+<li><p>Ambos marcos, cuando se aplican de forma coordinada, fortalecen la resiliencia del sistema financiero, limitan el apalancamiento excesivo y mejoran la confianza del público y de los inversionistas.</p></li>
+<li><p>La convergencia regulatoria entre riesgo económico, contable y regulatorio constituye uno de los pilares de la gestión moderna del riesgo financiero.</p></li>
+</ul>
+</section>
+</section>
+<section id="función-de-gestión-de-riesgos-en-instituciones" class="level2">
+<h2 class="anchored" data-anchor-id="función-de-gestión-de-riesgos-en-instituciones">1.8. Función de Gestión de Riesgos en Instituciones</h2>
+<p>La gestión de riesgos corporativa (ERM) tiene como fin anticipar, medir y mitigar los riesgos dentro de la tolerancia definida por el directorio.<br>
+El BCBS (2011, Principle 1) establece que el consejo debe aprobar un marco integral de gestión de riesgos y definir el apetito de riesgo institucional.</p>
+<p><strong>Estructura típica: “Tres Líneas de Defensa”</strong></p>
+<ol type="1">
+<li><p>Primera línea: áreas de negocio que asumen y gestionan riesgos dentro de límites autorizados.</p></li>
+<li><p>Segunda línea: función de riesgo y cumplimiento, encargada de control, monitoreo y políticas.</p></li>
+<li><p>Tercera línea: auditoría interna, que evalúa la efectividad del sistema de control.</p></li>
+</ol>
+<p>Un marco eficaz debe incluir:</p>
+<ul>
+<li><p>Políticas claras de identificación, medición y monitoreo de riesgos.</p></li>
+<li><p>Reportes periódicos al directorio y regulador.</p></li>
+<li><p>Integración del riesgo en la planeación estratégica y asignación de capital.</p></li>
+</ul>
+<p><strong>Fuente:</strong> BCBS 195 (Principles 1–4); Hull (2018, p.&nbsp;15).</p>
+</section>
+<section id="principales-métricas-de-medición-de-riesgos" class="level2">
+<h2 class="anchored" data-anchor-id="principales-métricas-de-medición-de-riesgos">1.9. Principales Métricas de Medición de Riesgos</h2>
+<p>La cuantificación es esencial para gestionar el riesgo de forma objetiva. Las métricas más comunes incluyen:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 62%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tipo de riesgo</strong></th>
+<th><strong>Métrica</strong></th>
+<th><strong>Concepto / Fórmula</strong></th>
+<th><strong>Fuente</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mercado</strong></td>
+<td>Valor en Riesgo (VaR)</td>
+<td><span class="math display">\[ VaR = \mu - z_{\alpha} \sigma \]</span> Estima la pérdida máxima esperada para un nivel de confianza <span class="math inline">\(\alpha\)</span>.</td>
+<td>Hull (2018), Cap. 2</td>
+</tr>
+<tr class="even">
+<td><strong>Crédito</strong></td>
+<td>Pérdida Esperada (EL)</td>
+<td><span class="math display">\[ EL = PD \times LGD \times EAD \]</span> Derivada del marco IFRS 9.</td>
+<td>IFRS 9 § 5.5</td>
+</tr>
+<tr class="odd">
+<td><strong>Liquidez</strong></td>
+<td>LCR y NSFR</td>
+<td>Indicadores de resiliencia de corto y largo plazo (Liquidity Coverage Ratio y Net Stable Funding Ratio).</td>
+<td>BCBS (2011)</td>
+</tr>
+<tr class="even">
+<td><strong>Operacional</strong></td>
+<td>Indicadores BIA / SMA</td>
+<td>Basado en ingresos brutos como proxy de exposición.</td>
+<td>BCBS 195</td>
+</tr>
+<tr class="odd">
+<td><strong>Sensibilidad de mercado</strong></td>
+<td>Beta (β)</td>
+<td>Mide la exposición sistemática de un activo al mercado según el modelo CAPM.</td>
+<td>Sharpe (1964)</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="referencias" class="level1">
+<h1><strong>Referencias</strong></h1>
+<ul>
+<li><p><strong>Basel Committee on Banking Supervision (BCBS)</strong>. (2011). <em>Principles for the Sound Management of Operational Risk</em> (BCBS 195). Bank for International Settlements.</p></li>
+<li><p><strong>Basel Committee on Banking Supervision (BCBS)</strong>. (2023). <em>Basel III Finalising post-crisis reforms.</em> BIS.</p></li>
+<li><p><strong>Hull, J. C.</strong> (2018). <em>Risk Management and Financial Institutions</em> (5th ed.). Wiley.</p></li>
+<li><p><strong>International Accounting Standards Board (IASB)</strong>. (2014). <em>IFRS 9 – Financial Instruments.</em></p></li>
+<li><p><strong>International Monetary Fund (IMF)</strong>. (2023). <em>Global Financial Stability Report.</em></p></li>
+</ul>
+</section>
+<section id="modelos-de-riesgo-de-mercado" class="level1">
+<h1>2. Modelos de Riesgo de Mercado</h1>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

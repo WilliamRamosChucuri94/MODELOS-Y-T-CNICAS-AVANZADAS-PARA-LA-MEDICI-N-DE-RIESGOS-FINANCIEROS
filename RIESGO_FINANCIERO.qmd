@@ -1,0 +1,461 @@
+---
+title: "MODELOS Y TÉCNICAS AVANZADAS PARA LA MEDICIÓN DE RIESGOS FINANCIEROS - CASOS PRÁCTICOS"
+subtitle: "CISE-OKONOMETRIC"
+author: "Econ. William Ramos.Mgs"
+date: "`r Sys.Date()`"  
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    output-file: "index"
+  docx: default
+  pdf:
+    toc: true
+    df-print: kable
+lang: es
+params:
+  fecha_corte: "2024-12-31"
+---
+
+# 1. Introducción a los Riesgos Financieros
+
+## 1.1. Riesgo
+
+Un riesgo es la posibilidad de que ocurra un evento o situación que tenga consecuencias negativas o inciertas sobre un objetivo, una persona, una organización o un sistema.
+
+Un riesgo combina dos elementos fundamentales:
+
+-   **Probabilidad:** la posibilidad de que un evento ocurra.
+
+-   **Impacto:** la magnitud de las consecuencias si el evento suceda
+
+    **Riesgo =** Probabilidad × Impacto.
+
+## 1.2. Rendimiento y riesgo
+
+Es la ganancia o pérdida obtenida de una inversión durante un periodo determinado, expresada generalmente como un porcentaje del valor inicial invertido.
+
+Considerando la compra de un activo financiero (acción o bono), la rentabilidad procede de dos fuentes
+
+-   Dividendo o pago de intereses
+
+-   Pérdida o ganancia de capital
+
+Ejemplo:
+
+Si compramos 20 acciones de BMI en enero de 2020 a \$60,00 por acción:
+
+-   20 x \$60,00 =\$1.200,00.
+
+En diciembre las acciones de BMI suben de precio a \$100,00 por acción:
+
+-   Rendimiento: \$2.000,00 -\$1.200,00 =**\$800,00.**
+
+-   BMI pago un dividendo de \$3,50 por acción.
+
+-   \$3,50 x 20 = **\$70,00**
+
+-   Rendimiento Total de **\$870,00**
+
+## 1.3. Tipología de Riesgos Financieros
+
+La gestión de riesgos financieros constituye un pilar esencial en la estabilidad de las instituciones y del sistema financiero. Según Hull (2018, pp. 3–10), los riesgos financieros pueden agruparse en seis categorías principales:
+
+-   **Riesgo de mercado:** surge de fluctuaciones en variables macroeconómicas o de precios, tales como tasas de interés, tipos de cambio, precios de acciones o commodities.
+
+    ***Ejemplo:*** el aumento abrupto de tasas en 2022 afectó simultáneamente bonos y renta variable a escala global.
+
+-   **Riesgo de crédito:** es la posibilidad de que una contraparte incumpla sus obligaciones contractuales. Incluye tanto riesgo de default directo como riesgo de migración crediticia (downgrade).
+
+    ***Ejemplo:*** quiebra o impago de un emisor de bonos corporativos.
+
+-   **Riesgo de liquidez:** ocurre cuando una institución no puede convertir activos en efectivo o financiar sus obligaciones sin pérdidas significativas.
+
+    ***Ejemplo:*** el colapso del **Silicon Valley Bank** (2023) por ventas forzadas de bonos a pérdida.
+
+-   **Riesgo operacional:** deriva de fallas humanas, tecnológicas o de procesos internos. BCBS (2011, Principle 1) lo define como “la posibilidad de pérdida resultante de procesos, personas, sistemas inadecuados o de eventos externos”.
+
+-   **Riesgo legal y reputacional:** involucra consecuencias derivadas de litigios, sanciones regulatorias o pérdida de confianza del público.
+
+-   **Riesgo estratégico:** asociado a decisiones de negocio equivocadas o fallas en la adaptación al entorno competitivo.
+
+En conjunto, estos riesgos forman el mapa de exposición que las instituciones deben medir y gestionar mediante políticas, límites y métricas adecuadas.
+
+## 1.4. Podemos Cuantificar el Riesgo
+
+Una medida conveniente que se utiliza con frecuencia es la desviación estándar del rendimiento durante un año.
+
+$$
+E(R^2) - [E(R)]^2
+$$
+
+donde $R$ es el rendimiento anual.
+
+El símbolo $E$ denota el valor esperado, por lo que $E(R)$ es el rendimiento esperado anual.
+
+```{r, warning=FALSE, message=FALSE}
+# Datos del ejercicio
+prob <- c(0.05, 0.25, 0.40, 0.25, 0.05)
+ret <- c(0.50, 0.30, 0.10, -0.10, -0.30)
+
+# Cálculo del rendimiento esperado (valor esperado)
+expected_return <- sum(prob * ret)
+print(expected_return)
+
+```
+
+$$
+E(R) = 0.10
+$$
+
+```{r}
+# Cálculo de la varianza y desviación estándar
+variance <- sum(prob * (ret - expected_return)^2)
+std_dev <- sqrt(variance)
+variance
+std_dev
+
+
+```
+
+Para calcular $E(R^2)$, se deben ponderar los rendimientos al cuadrado alternativos según sus probabilidades:
+
+$$
+E(R^2) = 0.05 \times 0.50^2 + 0.25 \times 0.30^2 + 0.40 \times 0.10^2 + 0.25 \times (-0.10)^2 + 0.05 \times (-0.30)^2 = 0.046
+$$
+
+Por lo tanto, la **desviación estándar del rendimiento anual** es:
+
+$$
+\sqrt{0.046 - 0.10^2} = 0.1897 \quad \text{o} \quad 18.97\%
+$$
+
+El 18,97 % que aparece en el ejemplo representa la desviación estándar del rendimiento anual de la inversión.
+
+La desviación estándar $σ$ mide la variabilidad o el riesgo de los rendimientos.\
+Indica qué tanto se espera que los retornos reales se desvíen, en promedio, del rendimiento esperado $E(R)$.
+
+En este caso:
+
+$\sigma$ = 18.97 y $E(R)$ = 10%
+
+## 1.5. Riesgo como una probabilidad
+
+Existen dos tipos de eventos que pueden ocurrir cuando se propone alcanzar un objetivo preestablecido
+
+-   Éxitos (S) son los eventos que permiten alcanzar los objetivos
+
+-   Fracasos (F) son los eventos que no permiten alcanzar los objetivos
+
+    **RIESGO = P (F)**
+
+-    RIESGO = 1- P (S)
+
+    Dado que:
+
+    **P (F)+ P (S)=1**
+
+## 1.6. Riesgo sistemático vs Riesgo no sistemático
+
+Una de las distinciones más importantes en teoría financiera moderna es la separación entre riesgo sistemático (también denominado *riesgo de mercado*) y riesgo no sistemático (también conocido como *riesgo específico o idiosincrático*). Esta distinción es esencial para comprender cómo los inversionistas pueden reducir parte de la incertidumbre mediante diversificación, y qué porción del riesgo permanece inevitablemente expuesta a los movimientos del mercado.
+
+### Riesgo sistemático
+
+Según Hull (2018, p. 8), el riesgo sistemático está asociado a factores macroeconómicos o globales que afectan simultáneamente el valor de la mayoría de los activos financieros. Ejemplos incluyen cambios en las tasas de interés, inflación, política monetaria, crecimiento del PIB, o crisis geopolíticas. Este tipo de riesgo es no diversificable, porque todos los activos están correlacionados con estos factores en algún grado.
+
+> “Systematic risk arises from market-wide factors that cannot be avoided through diversification.” — *Hull (2018, p. 8)*
+
+### Riesgo no sistemático
+
+En contraste, el riesgo no sistemático o idiosincrático es específico de una empresa, sector o activo individual. Puede deberse a factores internos como errores de gestión, innovaciones tecnológicas, huelgas, fallos regulatorios o eventos reputacionales. Este riesgo puede reducirse aunque nunca eliminarse por completo mediante la diversificación del portafolio, es decir, combinando activos cuyos rendimientos no se muevan al unísono.
+
+De acuerdo con Sharpe (1964), en su formulación del **Capital Asset Pricing Model (CAPM)**, el rendimiento esperado de un activo depende solo de su exposición al riesgo sistemático, medido a través del coeficiente $\beta$ (beta):
+
+$$
+E(R_i) = R_f + \beta_i [E(R_m) - R_f]
+$$
+
+Donde:
+
+-   $E(R_i)$: rendimiento esperado del activo *i*\
+-   $R_f$: tasa libre de riesgo\
+-   $E(R_m) - R_f$: prima de riesgo del mercado\
+-   $\beta_i$: sensibilidad del activo ante los movimientos del mercado
+
+El parámetro $\beta$ refleja precisamente el componente sistemático del riesgo, ya que mide la covarianza del rendimiento del activo con el rendimiento del mercado:
+
+$$
+\beta_i = \frac{\operatorname{Cov}(R_i, R_m)}{\operatorname{Var}(R_m)}
+$$
+
+De esta manera, el modelo CAPM asume que los inversionistas son compensados únicamente por asumir riesgo sistemático, ya que el riesgo idiosincrático puede eliminarse mediante diversificación.
+
+**Un paréntesis para la clase?...**
+
+**Es lo mismo un Riesgo Sistémico que un Riesgo Sistemático?**
+
+## 1.7. Marcos Regulatorios: Basilea III y IRFS 9
+
+La regulación financiera moderna tiene como objetivo fundamental preservar la estabilidad del sistema financiero global y fortalecer la resiliencia de las instituciones financieras ante crisis de mercado, de crédito y de liquidez.\
+
+Desde la crisis financiera de 2007-2008, los organismos internacionales adoptaron una visión más integral del riesgo, orientada no solo a la solvencia individual de los bancos, sino también a la solidez sistémica.
+
+En este contexto, dos marcos normativos resultan esenciales y complementarios:
+
+1.  **Basilea III,** emitido por el Comité de Basilea sobre Supervisión Bancaria (BCBS), centrado en requerimientos prudenciales y gestión de capital.
+
+2.  **IFRS 9 – Financial Instruments**, emitida por el International Accounting Standards Board (IASB), enfocada en contabilizar y reconocer las pérdidas esperadas por riesgo de crédito.
+
+Ambos marcos buscan reducir el comportamiento procíclico, mejorar la transparencia, y asegurar que los bancos mantengan capacidad de absorción de pérdidas tanto desde el punto de vista económico-regulatorio como contable-financiero.
+
+### **Basilea III (Comité de Basilea, BCBS 2011/2023)**
+
+El Comité de Basilea sobre Supervisión Bancaria, creado en 1974 y auspiciado por el Banco de Pagos Internacionales (BIS), desarrolla estándares internacionales mínimos para la regulación bancaria.\
+Tras las crisis de 2007-2008, Basilea III reemplazó y amplió Basilea II, fortaleciendo las exigencias de capital y liquidez con el fin de:
+
+-   **Aumentar la calidad del capital regulatorio**,
+
+-   **Limitar el apalancamiento excesivo**,
+
+-   **Mejorar la gestión de liquidez a corto y largo plazo**,
+
+-   **Incorporar la supervisión macroprudencial**
+
+    Para mitigar el riesgo sistémico.
+
+**Fuente:** BCBS, 2011, *Basel III: A global regulatory framework for more resilient banks and banking systems*.
+
+stión de riesgos independiente y una cultura de riesgo corporativa sólida (BCBS 195, Principle 2).
+
+#### Pilares Fundamentales de Basilea
+
+##### 1. Requerimientos mínimos de capital
+
+Basilea III exige a las entidades mantener niveles adecuados de capital que reflejen los riesgos asumidos en sus activos ponderados por riesgo (*Risk-Weighted Assets, RWA*).
+
+| Tipo de capital | Descripción | Mínimo regulatorio |
+|-----------------|-------------|--------------------|
+
+|  |  |  |
+|------------------------|------------------------|------------------------|
+| **CET1 (Common Equity Tier 1)** | Acciones ordinarias y utilidades retenidas, netas de deducciones | **≥ 4.5 %** de RWA |
+
+|  |  |  |
+|------------------------|------------------------|------------------------|
+| **Tier 1 total** | CET1 + capital adicional (instrumentos híbridos) | **≥ 6 %** de RWA |
+
+|  |  |  |
+|------------------------|------------------------|------------------------|
+| **Capital total (Tier 1 + Tier 2)** | Incluye deuda subordinada y provisiones generales | **≥ 8 %** de RWA |
+
+Además, se añaden **“buffers”** o colchones de capital:
+
+1.  **Buffer de conservación:** +2.5 % CET1.
+
+2.  **Buffer contracíclico:** 0–2.5 %, ajustable según ciclo económico.
+
+3.  **Buffers adicionales** para bancos de importancia sistémica (G-SIBs).
+
+    Estos mecanismos buscan asegurar que los bancos acumulen capital en épocas de bonanza para absorber pérdidas en periodos de estrés.
+
+##### 2. Ratios de Liquidez
+
+Las crisis recientes evidenciaron que la solvencia no es suficiente sin liquidez adecuada. Por ello, Basilea III introdujo dos ratios obligatorios:
+
+**El Liquidity Coverage Ratio (LCR):**
+
+$$
+LCR = \frac{\text{Activos líquidos de alta calidad (HQLA)}}{\text{Salidas netas de efectivo a 30 días}} \geq 100\%
+$$
+
+Este ratio garantiza que la institución pueda resistir una crisis de liquidez de 30 días, asegurando que posea suficientes activos líquidos de alta calidad para cubrir sus salidas netas de efectivo durante dicho período.
+
+**El Net Stable Funding Ratio (NSFR):**
+
+$$
+NSFR = \frac{\text{Financiamiento estable disponible}}{\text{Financiamiento estable requerido}} \geq 100\%
+$$
+
+Este indicador busca reducir la dependencia de financiamiento volátil y promover estructuras de fondeo sostenibles a más largo plazo.
+
+**Fuente:** BCBS (2014), *Basel III: The liquidity coverage ratio and liquidity risk monitoring tools*.
+
+##### 3. Gestión de Riesgo Operacional
+
+Basilea III sustituyó el modelo simplificado de Basilea II por enfoques más sensibles al riesgo, conocidos como:
+
+-   **BIA – Basic Indicator Approach:** capital = 15 % de los ingresos brutos promedio.
+
+-   **SMA – Standardized Measurement Approach:** combina ingresos con indicadores de pérdida histórica.
+
+Estos modelos buscan reflejar de forma más realista la exposición a pérdidas derivadas de fallas humanas, tecnológicas o de procesos.
+
+##### 4. Gobernanza y Cultura de Riesgo
+
+El documento **BCBS 195 (2011)** enfatiza que la gestión de riesgos debe ser **independiente, transversal y apoyada por la alta dirección**.
+
+-   **Principle 1:** el consejo debe definir el apetito de riesgo y supervisar la política institucional.
+
+-   **Principle 2:** la función de riesgo debe ser autónoma respecto de las unidades comerciales.
+
+-   **Principle 3:** deben implementarse políticas integrales para identificación, evaluación, monitoreo y control del riesgo operacional.
+
+Basilea III, por tanto, integra la gestión de riesgos en la estructura de gobierno corporativo, buscando una “cultura de riesgo” que permee toda la organización.\
+**Fuente:** BCBS 195, Principles 1–4.
+
+##### **Enfoque macroprudencial y estabilidad sistémica**
+
+Basilea III introdujo medidas macroprudenciales para prevenir acumulación de riesgos en el sistema:
+
+-   **Colchones contracíclicos de capital**,
+
+-   **Recargos para instituciones sistémicas (G-SIBs y D-SIBs)**,
+
+-   **Indicadores de apalancamiento y exposición global.**
+
+De esta manera, el marco regula no solo la salud individual de los bancos, sino la resiliencia del sistema financiero en su conjunto.
+
+### **IFRS 9 – Financial Instruments (IASB 2014)**
+
+El estándar IFRS 9 reemplazó a IAS 39 en 2014 tras críticas durante la crisis de 2008: las normas contables permitían registrar provisiones solo cuando la pérdida ya se había incurrido, lo que generaba retraso en el reconocimiento y acentuaba la prociclicidad.\
+
+Para corregirlo, IFRS 9 introdujo un modelo de pérdida crediticia esperada (Expected Credit Loss, ECL), que obliga a las entidades a anticipar las pérdidas potenciales y constituir provisiones desde el momento inicial del reconocimiento del activo financiero.\
+
+**Fuente:** IFRS 9 § 5.5.1–5.5.17.
+
+**Modelo de Pérdida Esperada (ECL)**
+
+La **pérdida esperada** se define como:
+
+$$
+ECL = PD \times LGD \times EAD
+$$
+
+donde:
+
+-   **PD (Probability of Default)**: probabilidad de que ocurra un incumplimiento en un horizonte temporal.\
+-   **LGD (Loss Given Default)**: proporción de pérdida económica una vez ocurrido el default.\
+-   **EAD (Exposure at Default)**: monto expuesto al momento del incumplimiento.
+
+**Interpretación**
+
+El **ECL (Expected Credit Loss)** representa la **pérdida promedio esperada** en una cartera crediticia, considerando tanto la probabilidad de incumplimiento como la magnitud y exposición de la pérdida.
+
+Matemáticamente, el modelo se fundamenta en la esperanza matemática:
+
+$$
+E[\text{Pérdida}] = \sum_{i=1}^{n} P_i \times L_i
+$$
+
+donde $P_i$ es la probabilidad de incumplimiento del deudor *i* y $L_i$ es la pérdida asociada al mismo.
+
+El estándar distingue tres etapas de deterioro:
+
+| Etapa | Criterio de deterioro | Medición de ECL | Reconocimiento de interés |
+|------------------|------------------|------------------|------------------|
+| **1** | Activo sin deterioro significativo | Pérdida esperada a 12 meses | Sobre importe bruto |
+| **2** | Aumento significativo del riesgo de crédito | Pérdida esperada durante toda la vida | Sobre importe bruto |
+| **3** | Activo en incumplimiento | Pérdida esperada durante toda la vida | Sobre importe neto (excluye ECL) |
+
+Este modelo promueve una visión prospectiva y más prudente del riesgo de crédito, alineando la contabilidad con la realidad económica del portafolio.
+
+#### **Relación con la gestión del riesgo crediticio**
+
+El cálculo del ECL requiere integrar modelos estadísticos y cuantitativos utilizados también en la gestión interna de riesgo, como:
+
+-   Modelos de probabilidad de incumplimiento (PD) basados en scoring o ratings internos,
+
+-   Estimaciones de LGD y EAD coherentes con los parámetros regulatorios de Basilea III,
+
+-   Escenarios macroeconómicos que afecten las tasas de incumplimiento futuras.
+
+Por tanto, IFRS 9 fomenta la convergencia entre riesgo contable y riesgo regulatorio. Las áreas de Contabilidad y Riesgo deben trabajar coordinadamente para garantizar consistencia entre provisiones y capital regulatorio.
+
+**Efectos en la rentabilidad y estabilidad financiera**
+
+1.  Mayor transparencia y anticipación: IFRS 9 evita el reconocimiento tardío de pérdidas, reduciendo sorpresas contables.
+
+2.  Prociclicidad atenuada: al anticipar pérdidas en expansión crediticia, modera los ciclos de crédito.
+
+3.  Impacto en resultados: las provisiones se incrementan, afectando las utilidades contables y el ROE, pero fortaleciendo la resiliencia del sistema.
+
+4.  Interacción con Basilea III: las provisiones por pérdida esperada pueden deducirse del capital regulatorio o considerarse dentro del Tier 2, según su naturaleza.
+
+**Fuente:** Hull 2018, cap. 12; IMF 2023, *Global Financial Stability Report.*
+
+### **Relación e integración entre Basilea III e IFRS 9**
+
+Aunque ambos marcos tienen propósitos distintos —**prudencial/regulatorio** (Basilea) y **contable/financiero** (IFRS 9)—, convergen en un principio común:
+
+> **Alinear la medición del riesgo con la capacidad efectiva de absorción de pérdidas.**
+
+| Dimensión | Basilea III | IFRS 9 |
+|------------------------|------------------------|------------------------|
+| **Objetivo principal** | Estabilidad y suficiencia de capital | Transparencia y reconocimiento contable de pérdidas |
+| **Foco temporal** | Solvencia futura (ex-ante) | Deterioro contable (ex-ante y continuo) |
+| **Tipo de riesgo** | Crédito, mercado, liquidez, operacional | Crédito |
+| **Herramienta clave** | Capital regulatorio (CET1, LCR, NSFR) | Provisiones por pérdida esperada (ECL) |
+| **Responsable** | Supervisor bancario (BCBS, BIS) | Auditoría y organismos contables (IASB) |
+| **Sinergia práctica** | Cálculo conjunto de PD-LGD-EAD para RWA y ECL | Alineación de modelos internos y contables |
+
+El cumplimiento conjunto de ambos marcos asegura que las instituciones mantengan solvencia, liquidez y transparencia, contribuyendo a la estabilidad financiera sistémica.
+
+### **Conclusiones**
+
+-   Basilea III impone requerimientos prudenciales para garantizar que los bancos posean capital y liquidez suficientes para absorber pérdidas derivadas de riesgos de mercado, crédito y operaciones.
+
+-   IFRS 9 refuerza el aspecto contable mediante la incorporación de la pérdida esperada, promoviendo anticipación y coherencia entre medición financiera y riesgo real.
+
+-   Ambos marcos, cuando se aplican de forma coordinada, fortalecen la resiliencia del sistema financiero, limitan el apalancamiento excesivo y mejoran la confianza del público y de los inversionistas.
+
+-   La convergencia regulatoria entre riesgo económico, contable y regulatorio constituye uno de los pilares de la gestión moderna del riesgo financiero.
+
+## 1.8. Función de Gestión de Riesgos en Instituciones
+
+La gestión de riesgos corporativa (ERM) tiene como fin anticipar, medir y mitigar los riesgos dentro de la tolerancia definida por el directorio.\
+El BCBS (2011, Principle 1) establece que el consejo debe aprobar un marco integral de gestión de riesgos y definir el apetito de riesgo institucional.
+
+**Estructura típica: “Tres Líneas de Defensa”**
+
+1.  Primera línea: áreas de negocio que asumen y gestionan riesgos dentro de límites autorizados.
+
+2.  Segunda línea: función de riesgo y cumplimiento, encargada de control, monitoreo y políticas.
+
+3.  Tercera línea: auditoría interna, que evalúa la efectividad del sistema de control.
+
+Un marco eficaz debe incluir:
+
+-   Políticas claras de identificación, medición y monitoreo de riesgos.
+
+-   Reportes periódicos al directorio y regulador.
+
+-   Integración del riesgo en la planeación estratégica y asignación de capital.
+
+**Fuente:** BCBS 195 (Principles 1–4); Hull (2018, p. 15).
+
+## 1.9. Principales Métricas de Medición de Riesgos
+
+La cuantificación es esencial para gestionar el riesgo de forma objetiva. Las métricas más comunes incluyen:
+
+| **Tipo de riesgo** | **Métrica** | **Concepto / Fórmula** | **Fuente** |
+|---------|---------|---------------------------------------------|---------|
+| **Mercado** | Valor en Riesgo (VaR) | $$ VaR = \mu - z_{\alpha} \sigma $$ Estima la pérdida máxima esperada para un nivel de confianza $\alpha$. | Hull (2018), Cap. 2 |
+| **Crédito** | Pérdida Esperada (EL) | $$ EL = PD \times LGD \times EAD $$ Derivada del marco IFRS 9. | IFRS 9 § 5.5 |
+| **Liquidez** | LCR y NSFR | Indicadores de resiliencia de corto y largo plazo (Liquidity Coverage Ratio y Net Stable Funding Ratio). | BCBS (2011) |
+| **Operacional** | Indicadores BIA / SMA | Basado en ingresos brutos como proxy de exposición. | BCBS 195 |
+| **Sensibilidad de mercado** | Beta (β) | Mide la exposición sistemática de un activo al mercado según el modelo CAPM. | Sharpe (1964) |
+
+# **Referencias**
+
+-   **Basel Committee on Banking Supervision (BCBS)**. (2011). *Principles for the Sound Management of Operational Risk* (BCBS 195). Bank for International Settlements.
+
+-   **Basel Committee on Banking Supervision (BCBS)**. (2023). *Basel III Finalising post-crisis reforms.* BIS.
+
+-   **Hull, J. C.** (2018). *Risk Management and Financial Institutions* (5th ed.). Wiley.
+
+-   **International Accounting Standards Board (IASB)**. (2014). *IFRS 9 – Financial Instruments.*
+
+-   **International Monetary Fund (IMF)**. (2023). *Global Financial Stability Report.*
+
+# 2. Modelos de Riesgo de Mercado
